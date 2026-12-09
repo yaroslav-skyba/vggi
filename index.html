@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folium Cone · Texture Study</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #28352f;
+      background: #f0f0e9;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; }
+    #viewport { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }
+    #viewport:active { cursor: grabbing; }
+    .panel {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 320px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      border: 1px solid #d1d6c8;
+      border-radius: 16px;
+      padding: 22px;
+      background: rgba(255,255,250,0.96);
+      box-shadow: 0 12px 40px rgba(28,42,31,0.12);
+    }
+    .eyebrow { font-size: 11px; font-weight: 700; color: #567454; text-transform: uppercase; letter-spacing: 1.5px; }
+    h1 { font-size: 24px; line-height: 1.17; margin: 10px 0 8px; font-weight: 750; }
+    .sub { font-size: 12px; line-height: 1.6; color: #6c796a; }
+    .formula { margin: 16px 0 22px; background: #e3eadf; color: #3d6747; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 650; }
+    .slider { margin-bottom: 18px; }
+    .slider label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+    .slider output { color: #4c7854; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: #60866a; }
+    .section-title { font-size: 11px; color: #6b776b; letter-spacing: 1px; font-weight: 750; text-transform: uppercase; padding: 10px 0; border-top: 1px solid #dce3d9; }
+    .switch { display: flex; gap: 11px; align-items: center; padding: 8px 0; font-size: 13px; }
+    .switch input { accent-color: #60866a; }
+    .footer { margin-top: 16px; font-size: 11px; line-height: 1.7; color: #667769; }
+    #loadStatus { margin-top: 14px; color: #487456; font-size: 11px; font-weight: 600; }
+    #loadStatus.is-error { color: #ac3c3c; }
+    @media(max-width: 650px) { .panel { width: 254px; top: 8px; left: 8px; padding: 13px; } h1 { font-size: 20px; } }
+  </style>
+</head>
+<body>
+  <canvas id="viewport" aria-label="3D conical folium surface"></canvas>
+  <aside class="panel">
+    <div class="eyebrow">WebGL / Control task / 15</div>
+    <h1>Folium Surface<br>Material Study</h1>
+    <div class="sub">Конічна поверхня з напрямною у формі декартового листка. Освітлення Phong; нормалі Facet Angle Weighted Average.</div>
+    <div class="formula">Gram–Schmidt: пріоритет T (tangent)</div>
+    <div class="slider">
+      <label for="meshU">Поділи U <output id="uCount">32</output></label>
+      <input id="meshU" type="range" min="4" max="110" value="32" step="1">
+    </div>
+    <div class="slider">
+      <label for="meshV">Поділи V <output id="vCount">48</output></label>
+      <input id="meshV" type="range" min="8" max="110" value="48" step="1">
+    </div>
+    <div class="slider">
+      <label for="textureRotation">Поворот UV <output id="uvDegrees">0°</output></label>
+      <input id="textureRotation" type="range" min="-90" max="90" value="0" step="15">
+    </div>
+    <div class="section-title">Material channels</div>
+    <label class="switch"><input id="colorToggle" type="checkbox" checked> Diffuse · колір</label>
+    <label class="switch"><input id="glossToggle" type="checkbox" checked> Specular · відблиски</label>
+    <label class="switch"><input id="normalToggle" type="checkbox" checked> Normal · мікрорельєф</label>
+    <div class="section-title">Lighting</div>
+    <label class="switch"><input id="freezeLamp" type="checkbox"> Зупинити рух світла</label>
+    <div class="footer">Перетягуй модель, щоб повернути. Коліщатко — масштаб. При повороті UV дотичні перераховуються за трикутниками.</div>
+    <div id="loadStatus" role="status">Завантаження матеріалів…</div>
+  </aside>
+  <script type="module" src="./src/entry.js"></script>
+</body>
+</html>
