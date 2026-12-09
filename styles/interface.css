@@ -1,0 +1,42 @@
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #e9eee9;
+  color: #1c342e;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+#viewport { width: 100vw; height: 100vh; display: block; cursor: grab; }
+#viewport:active { cursor: grabbing; }
+
+.tools {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: 335px;
+  max-height: calc(100vh - 36px);
+  padding: 23px;
+  overflow-y: auto;
+  background: rgba(255, 255, 252, 0.96);
+  border-radius: 18px;
+  border: 1px solid #c9d7cd;
+  box-shadow: 0 18px 46px #183d2e20;
+}
+
+.eyebrow { font-size: 11px; font-weight: 800; color: #4c8778; letter-spacing: 1.1px; }
+h1 { font-size: 26px; line-height: 1.14; margin: 10px 0; }
+.description, .instructions, .key-help { line-height: 1.6; color: #62766d; font-size: 12px; }
+.formula { background: #e1eee5; color: #285f4e; padding: 12px; border-radius: 9px; font-weight: 700; margin: 16px 0 22px; }
+h2 { font-size: 12px; margin: 20px 0 12px; padding-top: 15px; border-top: 1px solid #e0e8e1; text-transform: uppercase; letter-spacing: 0.6px; }
+.range-caption { font-size: 13px; display: flex; justify-content: space-between; margin: 12px 0 5px; font-weight: 650; }
+output { font-variant-numeric: tabular-nums; color: #387866; }
+input[type="range"] { width: 100%; accent-color: #3b8973; }
+input[type="checkbox"] { accent-color: #3b8973; }
+.pivot-data { margin-top: 12px; padding: 10px; display: flex; justify-content: space-between; background: #f2f6f2; border-radius: 8px; font-size: 12px; font-weight: 700; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button { cursor: pointer; background: #326b5b; border: 1px solid #326b5b; color: white; padding: 9px 11px; border-radius: 8px; font-weight: 650; }
+button.outlined { background: white; color: #326b5b; }
+.toggle { display: block; font-size: 13px; margin: 11px 0; }
+#loadStatus { font-size: 11px; font-weight: 700; color: #36836b; }
+#loadStatus.is-error { color: #a42c3c; }
+@media (max-width: 600px) { .tools { width: 280px; top: 8px; left: 8px; padding: 14px; } }

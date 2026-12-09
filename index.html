@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles/interface.css">
+  <title>Керування текстурою — РГР 15</title>
+</head>
+<body>
+  <canvas id="viewport" aria-label="Параметрична поверхня з текстурою"></canvas>
+  <aside class="tools">
+    <div class="eyebrow">ВГГІ · РГР · Варіант 15</div>
+    <h1>Масштабування<br>UV-текстури</h1>
+    <p class="description">Конічна поверхня з напрямною «лист Декарта».</p>
+    <div class="formula">Q′ = P + k(Q − P)</div>
+
+    <h2>Перетворення</h2>
+    <label class="range-caption" for="textureScale">Масштаб текстури <output id="scaleAmount">1.00×</output></label>
+    <input id="textureScale" type="range" min="0.25" max="4" step="0.05" value="1">
+    <div class="pivot-data"><span id="pivotReadout">U 0.42 · V 0.48</span><span id="surfaceReadout">Гілка +1</span></div>
+    <p class="key-help"><strong>A / D</strong> — уздовж U · <strong>W / S</strong> — уздовж V<br>
+      <strong>Q</strong> — перейти на іншу частину поверхні</p>
+    <div class="actions">
+      <button id="switchSide" type="button">Змінити сторону (Q)</button>
+      <button id="resetPivot" type="button" class="outlined">Скинути точку й масштаб</button>
+    </div>
+
+    <h2>Початкова модель</h2>
+    <label class="range-caption" for="meshU">Сегменти U <output id="uCount">32</output></label>
+    <input id="meshU" type="range" min="4" max="110" value="32">
+    <label class="range-caption" for="meshV">Сегменти V <output id="vCount">48</output></label>
+    <input id="meshV" type="range" min="8" max="110" value="48">
+    <label class="range-caption" for="textureRotation">Поворот UV <output id="uvDegrees">0°</output></label>
+    <input id="textureRotation" type="range" min="-90" max="90" step="15" value="0">
+
+    <h2>Матеріал та освітлення</h2>
+    <label class="toggle"><input id="colorToggle" type="checkbox" checked> Колір (diffuse)</label>
+    <label class="toggle"><input id="glossToggle" type="checkbox" checked> Відблиски (specular)</label>
+    <label class="toggle"><input id="normalToggle" type="checkbox" checked> Рельєф (normal)</label>
+    <label class="toggle"><input id="freezeLamp" type="checkbox"> Зупинити рух світла</label>
+    <p class="instructions">Рожевий маркер — центр масштабування. Жовтий — джерело світла. Миша — поворот; коліщатко — наближення.</p>
+    <p id="loadStatus" role="status">Завантаження текстур…</p>
+  </aside>
+  <script type="module" src="./src/application.js"></script>
+</body>
+</html>
